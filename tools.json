@@ -37,7 +37,7 @@
     },
     {
       "name": "run_select",
-      "description": "Run one read-only SQL statement (SELECT, WITH, VALUES, TABLE or EXPLAIN) and return its rows.\nThe statement runs in a read-only transaction that is always rolled back, with time, row and size limits.",
+      "description": "Run one read-only SQL statement (SELECT, WITH, VALUES, TABLE or EXPLAIN) and return its rows. The statement runs in a read-only transaction that is always rolled back, with time, row and size limits.",
       "inputSchema": {
         "properties": {
           "sql": {
