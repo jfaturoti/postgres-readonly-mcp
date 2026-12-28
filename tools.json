@@ -1,0 +1,66 @@
+{
+  "tools": [
+    {
+      "name": "describe_table",
+      "description": "Show the columns of one table or view: name, data type, and whether it can be null.",
+      "inputSchema": {
+        "properties": {
+          "table": {
+            "description": "Table or view name",
+            "maxLength": 63,
+            "title": "Table",
+            "type": "string"
+          },
+          "schema": {
+            "default": "public",
+            "description": "Schema name",
+            "maxLength": 63,
+            "title": "Schema",
+            "type": "string"
+          }
+        },
+        "required": [
+          "table"
+        ],
+        "title": "describe_tableArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_tables",
+      "description": "List the tables and views this server can read, with their schema and kind.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_tablesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "run_select",
+      "description": "Run one read-only SQL statement (SELECT, WITH, VALUES, TABLE or EXPLAIN) and return its rows.\nThe statement runs in a read-only transaction that is always rolled back, with time, row and size limits.",
+      "inputSchema": {
+        "properties": {
+          "sql": {
+            "description": "One read-only SQL statement",
+            "maxLength": 20000,
+            "title": "Sql",
+            "type": "string"
+          },
+          "max_rows": {
+            "default": 100,
+            "description": "Most rows to return",
+            "maximum": 5000,
+            "minimum": 1,
+            "title": "Max Rows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sql"
+        ],
+        "title": "run_selectArguments",
+        "type": "object"
+      }
+    }
+  ]
+}

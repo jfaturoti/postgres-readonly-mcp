@@ -1,0 +1,19 @@
+{
+  "owner": "rchen",
+  "team": "data-platform",
+  "purpose": "Let approved agents browse schemas and run read-only queries against reporting replicas",
+  "data_classes": [
+    "internal",
+    "confidential"
+  ],
+  "access": "read",
+  "egress": [],
+  "secrets": [
+    "PG_DSN"
+  ],
+  "requested_tools": [
+    "list_tables",
+    "describe_table",
+    "run_select"
+  ]
+}

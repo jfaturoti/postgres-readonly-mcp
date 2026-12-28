@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jfaturoti/postgres-readonly-mcp",
+  "title": "PostgreSQL (read-only)",
+  "description": "Read-only PostgreSQL access that refuses to start with a role that can write",
+  "repository": {
+    "url": "https://github.com/jfaturoti/postgres-readonly-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "postgres-readonly-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PG_DSN",
+          "description": "Connection string for a SELECT-only role",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "PGRO_SCHEMAS",
+          "description": "Schemas to expose, comma-separated (default public)",
+          "isRequired": false
+        },
+        {
+          "name": "PGRO_MAX_ROWS",
+          "description": "Most rows per query (default 200)",
+          "isRequired": false
+        },
+        {
+          "name": "PGRO_STATEMENT_TIMEOUT_MS",
+          "description": "Query time limit in ms (default 5000)",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
